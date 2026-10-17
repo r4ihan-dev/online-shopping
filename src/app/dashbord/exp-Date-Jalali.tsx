@@ -24,6 +24,9 @@
 
 // export default EndDateShamsi;
 import { Input } from "@/components/ui/input";
+import DatePicker from "react-multi-date-picker";
+import persian from "react-date-object/calendars/persian";
+import persian_fa from "react-date-object/locales/persian_fa";
 import React from "react";
 
 function EndDateShamsi({
@@ -40,14 +43,26 @@ function EndDateShamsi({
       calendar={persian}
       locale={persian_fa}
       calendarPosition="bottom-right"
-      format="yyy/MM/dd"
-      render={EndDateShamsiInput}
+      format="YYYY/MM/DD"
+      render={<EndDateShamsiInput />}
     />
   );
 }
 
-export default EndDateShamsi;
-function EndDateShamsiInput(props: any) {
-  const { onOpen, openCalendar, ...inputProps } = props;
-  return <Input {...inputProps} readOnly className="w-full" />;
+function EndDateShamsiInput({ openCalendar, value, ...props }: any) {
+  return (
+    <Input
+      {...props}
+      value={value ?? ""}
+      onClick={openCalendar}
+      readOnly
+      className=" mt-3 px-40 flex "
+    />
+  );
 }
+// function EndDateShamsiInput(props: any) {
+//   const { onOpen, openCalendar, ...inputProps } = props;
+//   return <Input {...inputProps} readOnly className="w-full" />;
+// }
+
+export default EndDateShamsi;

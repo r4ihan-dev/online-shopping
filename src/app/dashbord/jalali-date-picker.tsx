@@ -39,6 +39,10 @@
 // export default JalaliDatePicker;
 
 import { Input } from "@/components/ui/input";
+import DatePicker from "react-multi-date-picker";
+import persian from "react-date-object/calendars/persian";
+import persian_fa from "react-date-object/locales/persian_fa";
+
 import React from "react";
 
 function JalaliDatePicker({
@@ -55,17 +59,29 @@ function JalaliDatePicker({
       calendar={persian}
       locale={persian_fa}
       calendarPosition="bottom-right"
-      format="yyy/MM/dd"
+      format="YYYY/MM/dd"
       render={<CustomInput />}
     />
   );
 }
 
-export default JalaliDatePicker;
+// function CustomInput({ props: any }) {
+//   const { openCalendar, onOpen, ...inputProps } = this.props;
+//   return <Input {...inputProps} readOnly className="w-full" />;
+// }
 
-function CustomInput({ props: any }) {
-  const { openCalendar, onOpen, ...inputProps } = props;
-  return <Input {...inputProps} readOnly className="w-full" />;
+// export default CustomInput;
+
+function CustomInput({ openCalendar, value, ...props }: any) {
+  return (
+    <Input
+      {...props}
+      value={value ?? ""}
+      onClick={openCalendar}
+      readOnly
+      className="px-40 mt-3"
+    />
+  );
 }
 
-export default CustomInput;
+export default JalaliDatePicker;

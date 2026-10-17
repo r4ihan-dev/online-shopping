@@ -141,12 +141,14 @@ async function DashboardSidebar() {
           <SidebarGroupLabel>{t("Product.title")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuButton>
-                <Link href="/products">
-                  <ShoppingCart />
-                  <span>{t("Product.all")}</span>
-                </Link>
-              </SidebarMenuButton>
+              <Link href="/products">
+                <SidebarMenu>
+                  <SidebarMenuButton>
+                    <ShoppingCart />
+                    <span>{t("Product.all")}</span>
+                  </SidebarMenuButton>
+                </SidebarMenu>
+              </Link>
               <Link href="/dashbord/InsertProduct">
                 <SidebarMenu>
                   <SidebarMenuButton>
@@ -155,12 +157,14 @@ async function DashboardSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenu>
               </Link>
-              <SidebarMenuButton>
-                <Link href="/products/manage">
-                  <ShoppingCart />
-                  <span>{t("Product.Manage")}</span>
-                </Link>
-              </SidebarMenuButton>
+              <Link href="/products/manage">
+                <SidebarMenu>
+                  <SidebarMenuButton>
+                    <ShoppingCart />
+                    <span>{t("Product.Manage")}</span>
+                  </SidebarMenuButton>
+                </SidebarMenu>
+              </Link>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -168,14 +172,14 @@ async function DashboardSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel>{t("feedback.title")}</SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuButton>
-                <Link href="/feedback">
+            <Link href="/feedback">
+              <SidebarMenu>
+                <SidebarMenuButton>
                   <MessageCircle />
                   <span>{t("feedback.Manage")}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenu>
+                </SidebarMenuButton>
+              </SidebarMenu>
+            </Link>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>

@@ -16,6 +16,7 @@ import { useLocale, useTranslations } from "next-intl";
 import React, { useState } from "react";
 import JalaliDatePicker from "./jalali-date-picker";
 import EndDateShamsi from "./exp-Date-Jalali";
+import { Textarea } from "@/components/ui/textarea";
 
 function InsertProductForm() {
   const [ManDate, setManDate] = useState<Date>();
@@ -130,6 +131,7 @@ function InsertProductForm() {
         className={`${typeProduct == "cosmiticItem" ? "blovk" : "hidden"} w-full`}
       >
         <Label>{t("labels.man_date")}</Label>
+
         <JalaliDatePicker manDate={ManDate} setManDate={setManDate} />
       </div>
       {/* exp_date */}
@@ -250,7 +252,7 @@ function InsertProductForm() {
           placeholder={t("placeholder.description")}
         />
       </div>
-      <Button>{t("labels.save_btn ")}</Button>
+      <Button>{t("labels.save_btn")}</Button>
     </form>
   );
 }
