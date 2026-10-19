@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 
 import { useLocale, useTranslations } from "next-intl";
-import React, { useState } from "react";
+import React, { useActionState, useState } from "react";
 import JalaliDatePicker from "./jalali-date-picker";
 import EndDateShamsi from "./exp-Date-Jalali";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,6 +24,10 @@ function InsertProductForm() {
   const [moreColor, setMoreColor] = useState(false);
   const t = useTranslations("dashbord.insertProduct");
   const locale = useLocale();
+  const [state,func,isPending]=UseActionState(,{
+    status:false,
+    message:""
+  })
   return (
     <form action="" className="w-full grid grid-cols-2 gap-4">
       {/* input name */}
