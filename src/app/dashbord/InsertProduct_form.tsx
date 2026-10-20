@@ -20,16 +20,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { addProduct } from "@/lib/actions/Product_actions";
 
 function InsertProductForm() {
-  const [ManDate, setManDate] = useState<Date>();
+  const [ManDate, setManDate] = useState<any>();
+  const [expDate, setExpDate] = useState<any>();
   const [typeProduct, setTypeProduct] = useState("");
   const [moreColor, setMoreColor] = useState(false);
   const t = useTranslations("dashbord.insertProduct");
   const locale = useLocale();
-  const validationMessages = t("ddashbor.insertProduct.errors");
+  // const validationMessages = t("ddashbor.insertProduct.errors");
   const [state, func, isPending] = useActionState(addProduct, {
     status: false,
     message: "",
-    validationMessageErrors: validationMessages,
+    // validationMessageErrors: validationMessages,
   });
   return (
     <form action={func} className="w-full grid grid-cols-2 gap-4">
@@ -121,7 +122,11 @@ function InsertProductForm() {
       {/* input type */}
       <div>
         <label htmlFor="">{t("labels.type")}</label>
-        <Select value={typeProduct} onValueChange={setTypeProduct}>
+        <Select
+          name="product_type"
+          value={typeProduct}
+          onValueChange={setTypeProduct}
+        >
           <SelectTrigger className="w-full">Select Type</SelectTrigger>
           <SelectContent>
             <SelectItem value="clothe">
@@ -135,7 +140,6 @@ function InsertProductForm() {
             </SelectItem>
           </SelectContent>
         </Select>
-        <Input name="product_type" className="hidden" />
       </div>
       {/* man_date */}
       <div
@@ -144,13 +148,25 @@ function InsertProductForm() {
         <Label>{t("labels.man_date")}</Label>
 
         <JalaliDatePicker manDate={ManDate} setManDate={setManDate} />
+        <Input
+          type="text"
+          name="man_date"
+          defaultValue={ManDate ? ManDate.format("YYYY/MM/DD") : ""}
+          className="hidden"
+        />
       </div>
       {/* exp_date */}
       <div
         className={`${typeProduct == "cosmiticItem" ? "block" : "hidden"} w-full `}
       >
         <Label>{t("labels.exp_date")}</Label>
-        <EndDateShamsi manDate={ManDate} setManDate={setManDate} />
+        <EndDateShamsi expDate={expDate} setExpDate={setManDate} />
+        <Input
+          name="exp_date"
+          type="text"
+          defaultValue={expDate ? expDate.format("YYYY/MM/DD") : ""}
+          className="hidden"
+        />
       </div>
 
       {/* labels colors */}

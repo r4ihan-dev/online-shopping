@@ -168,7 +168,9 @@
             "alert_qty":"The Alert Quantity must be positive number",
             "front_image":"Image is required",
             "back_image":"Image is required",
-            "description":"The product descriotion must be at least 10 characters"
+            "description":"The product descriotion must be at least 10 characters",
+            "image_type":"THe image type must be jpg,png,jpeg or webp",
+            "manDate_error":"The man date of product must be smaller then expire date"
         }
 
      }

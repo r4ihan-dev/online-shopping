@@ -1,38 +1,46 @@
-
+"use server"
+import { getTranslations } from "next-intl/server";
 import {file, refine, z} from "zod";
 
-
-export function addProduct(prevState:any,formData:FormData){
+const imageFormat=["PNG,JPG,JPEG,GIF,WEBP"]
+export async function addProduct(_prevState:any,formData:FormData){
+    const t =await getTranslations("dashbord.insertProduct.errors")
     const formValidateSchema=z.object({
-    name:z.string().min(3,prevState.validationMessageErrors.name),
-    price:z.number().positive(prevState.validationMessageErrors.price_posirive),
-    size:z.string(prevState.validationMessageErrors.size),
-    color:z.array(z.string()).min(1,prevState.validationMessageErrors.color_min),
-    brand:z.string(prevState.validationMessageErrors.brand),
-    qty:z.number().positive(prevState.validationMessageErrors.qty), 
-    alert_qty:z.number().positive(prevState.validationMessageErrors.alert_qty),
-    font_image:z.instanceof(File,{message:"Image is requared"}).refine((File)=>["PNG,JPG,JPEG,GIF,WEBP"]),
-    back_image:z.instanceof(File,{message:"Image is requared"}).refine((File)=>["PNG,JPG,JPEG,GIF,WEBP"]),
-
-    description:z.string().min(10,prevState.validationMessageErrors.description)
+    name:z.string().min(3,t("name_min")),
+    price:z.coerce.number().positive(t("price_posative")),
+    size:z.string(),
+    color:z.array(z.string()).min(1,t("color_min")),
+    brand:z.string().min(3,t("brand_min")),
+    qty:z.number().positive(t("qty")), 
+    alert_qty:z.number().positive(t("alert_qty")),
+    font_image:z.instanceof(File,{message:t("front_image")}).refine((file)=>imageFormat.includes(file.type),t("image_type")),
+    back_image:z.instanceof(File,{message:t("back_image")}).refine((file)=>imageFormat.includes(file.type),t("image_type")),
+    description:z.string().min(10,t("description"))
 })
+const dateValidate=z.object({
+    man_Date:z.string(),
+    exp_date:z.string()
+}).refine((value)=>value.man_Date<value.exp_date,t("manDate_error"))
 const validationChecker=formValidateSchema.safeParse({
    name:formData.get("name"),
    price:Number(formData.get("price")),
-   size:formData.get("size"),
+   size:formData.get("size"), 
    brand:formData.get("brand"),
    color:formData.getAll("color"),
    qty:formData.get("qty"),
    alert_qty:formData.get("alert_qty"),
    description:formData.get("description"),
-   front_image:formData.get("front image"),
-   back_image:formData.get("back_image")
+   front_image:formData.get("front image") as File,
+   back_image:formData.get("back_image") as File,
+   man_date:formData.get("man_date"),
+   exp_date:formData.get("exp_date"),
+   product_type:formData.get("product_type")
 })
 if(!validationChecker.success){
 return{
     status:false, 
     message:"Validation Error",
-    validationMessageErrors:"",
+    // validationMessageErrors:"",
     error:validationChecker.error.flatten().fieldErrors
 }
     
@@ -41,6 +49,6 @@ return{
     return{
     status:true,
     message:"",
-    validationMessageErrors:"",
+    // validationMessageErrors:"",
 }
 }

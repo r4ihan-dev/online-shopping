@@ -30,16 +30,16 @@ import persian_fa from "react-date-object/locales/persian_fa";
 import React from "react";
 
 function EndDateShamsi({
-  manDate,
-  setManDate,
+  expDate,
+  setExpDate,
 }: {
-  manDate: Date;
-  setManDate: any;
+  expDate: Date;
+  setExpDate: any;
 }) {
   return (
     <DatePicker
-      value={manDate}
-      onChange={setManDate}
+      value={expDate}
+      onChange={setExpDate}
       calendar={persian}
       locale={persian_fa}
       calendarPosition="bottom-right"
