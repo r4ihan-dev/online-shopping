@@ -25,9 +25,11 @@ function InsertProductForm() {
   const [moreColor, setMoreColor] = useState(false);
   const t = useTranslations("dashbord.insertProduct");
   const locale = useLocale();
+  const validationMessages = t("ddashbor.insertProduct.errors");
   const [state, func, isPending] = useActionState(addProduct, {
     status: false,
     message: "",
+    validationMessageErrors: validationMessages,
   });
   return (
     <form action={func} className="w-full grid grid-cols-2 gap-4">

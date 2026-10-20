@@ -164,7 +164,13 @@
             "name_min":"نام محصول حداقب از 3 حرف باید تشکل شده باشد",
             "price_positive":"قیمت محصول باید یک عدد مثبت باشد",
             "size":" سایز محصول باید متن باشد",
-            "color_min":"محصول حداقل یک رنگ داشته باشد"
+            "color_min":"محصول حداقل یک رنگ داشته باشد",
+            "brand_min":"The product brand must be at least 3 charecters",
+            "qty":"The Quantity of the  product must be positive number",
+            "alert_qty":"The Alert Quantity must be positive number",
+            "front_image":"Image is required",
+            "back_image":"Image is required",
+            "description":"The product descriotion must be at least 10 characters"
         
         }
      }

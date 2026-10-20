@@ -162,8 +162,13 @@
             "name_min":"The product name should be at least 3 charecters",
             "price_positive":"The price must be a positive number",
             "size":"The product size shoud be a string",
-            "color_min":"At least one color must be selected"
-        
+            "color_min":"At least one color must be selected",
+            "brand_min":"The product brand must be at least 3 charecters",
+            "qty":"The Quantity of the  product must be positive number",
+            "alert_qty":"The Alert Quantity must be positive number",
+            "front_image":"Image is required",
+            "back_image":"Image is required",
+            "description":"The product descriotion must be at least 10 characters"
         }
 
      }
