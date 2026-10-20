@@ -17,6 +17,7 @@ import React, { useActionState, useState } from "react";
 import JalaliDatePicker from "./jalali-date-picker";
 import EndDateShamsi from "./exp-Date-Jalali";
 import { Textarea } from "@/components/ui/textarea";
+import { addProduct } from "@/lib/actions/Product_actions";
 
 function InsertProductForm() {
   const [ManDate, setManDate] = useState<Date>();
@@ -24,12 +25,12 @@ function InsertProductForm() {
   const [moreColor, setMoreColor] = useState(false);
   const t = useTranslations("dashbord.insertProduct");
   const locale = useLocale();
-  const [state,func,isPending]=UseActionState(,{
-    status:false,
-    message:""
-  })
+  const [state, func, isPending] = useActionState(addProduct, {
+    status: false,
+    message: "",
+  });
   return (
-    <form action="" className="w-full grid grid-cols-2 gap-4">
+    <form action={func} className="w-full grid grid-cols-2 gap-4">
       {/* input name */}
       <div className="grid gap-2">
         <Label htmlFor="name" className="font-mono">
@@ -41,6 +42,9 @@ function InsertProductForm() {
           name="name"
           placeholder={t("placeholder.name")}
         />
+        {state.error?.name && (
+          <p className="text-red-800 text-xs">{state.error.name}</p>
+        )}
       </div>
       {/* input price */}
       <div className="relative grid gap-2 ">
@@ -129,6 +133,7 @@ function InsertProductForm() {
             </SelectItem>
           </SelectContent>
         </Select>
+        <Input name="product_type" className="hidden" />
       </div>
       {/* man_date */}
       <div
@@ -256,7 +261,7 @@ function InsertProductForm() {
           placeholder={t("placeholder.description")}
         />
       </div>
-      <Button>{t("labels.save_btn")}</Button>
+      <Button type="submit">{t("labels.save_btn")}</Button>
     </form>
   );
 }

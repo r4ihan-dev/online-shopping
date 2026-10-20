@@ -157,7 +157,15 @@
             "back_image":"Prodeuct back image",
             "front_image":"Prodeuct front image",
             "save_btn":"Save"
+        },
+        "errors":{
+            "name_min":"The product name should be at least 3 charecters",
+            "price_positive":"The price must be a positive number",
+            "size":"The product size shoud be a string",
+            "color_min":"At least one color must be selected"
+        
         }
+
      }
      }
     }

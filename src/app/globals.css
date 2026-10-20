@@ -51,6 +51,9 @@
   .title{
     @apply font-bold text-xl text-[rgb(38,79,137)] text-center
   }
+  .inputErrors{
+    @apply text-red-900 text-xs
+  }
 }
 :root {
   --background: oklch(1 0 0);
