@@ -18,6 +18,7 @@ import JalaliDatePicker from "./jalali-date-picker";
 import EndDateShamsi from "./exp-Date-Jalali";
 import { Textarea } from "@/components/ui/textarea";
 import { addProduct } from "@/lib/actions/Product_actions";
+import { srLatn } from "date-fns/locale";
 
 function InsertProductForm() {
   const [ManDate, setManDate] = useState<any>();
@@ -55,7 +56,7 @@ function InsertProductForm() {
         <Input
           type="number"
           name="price"
-          id="size"
+          id="price"
           placeholder={t("placeholder.price")}
         />
         <div
@@ -73,26 +74,9 @@ function InsertProductForm() {
           name="size"
           placeholder={t("placeholder.size")}
         />
-      </div>
-      {/* input qty */}
-      <div className="grid gap-2">
-        <Label htmlFor="qty">{t("labels.qty")}</Label>
-        <Input
-          type="number"
-          id="qty"
-          name="qty"
-          placeholder={t("placeholder.qty")}
-        />
-      </div>
-      {/* alert_qty */}
-      <div className="grid gap-2">
-        <Label htmlFor="alert_qty">{t("labels.alert_qty")}</Label>
-        <Input
-          type="number"
-          id="alert_qty"
-          name="alert_qty"
-          placeholder={t("placeholder.alert_qty")}
-        />
+        {state.error?.size && (
+          <p className="inputErrors">{state.error.size[0]}</p>
+        )}
       </div>
       {/* input brand */}
       <div className="grid gap-2">
@@ -103,7 +87,38 @@ function InsertProductForm() {
           name="brand"
           placeholder={t("placeholder.brand")}
         />
+        {state.error?.brand && (
+          <p className="inputErrors">{state.error.brand[0]}</p>
+        )}
       </div>
+      {/* input qty */}
+      <div className="grid gap-2">
+        <Label htmlFor="qty">{t("labels.qty")}</Label>
+        <Input
+          type="number"
+          id="qty"
+          name="qty"
+          placeholder={t("placeholder.qty")}
+        />
+        {state.error?.qty && (
+          <p className="inputErrors">{state.error.qty[0]}</p>
+        )}
+      </div>
+
+      {/* alert_qty */}
+      <div className="grid gap-2">
+        <Label htmlFor="alert_qty">{t("labels.alert_qty")}</Label>
+        <Input
+          type="number"
+          id="alert_qty"
+          name="alert_qty"
+          placeholder={t("placeholder.alert_qty")}
+        />
+        {state.error?.alert_qty && (
+          <p className="inputErrors">{state.error.alert_qty[0]}</p>
+        )}
+      </div>
+
       {/* fron image */}
       <div className="grid gap-2">
         <Label htmlFor="front_image">{t("labels.front_image")}</Label>
@@ -113,11 +128,17 @@ function InsertProductForm() {
           id="front_image"
           name="front_image"
         />
+        {state.error?.font_image && (
+          <p className="text-red-700 text-xs">{state.error.font_image[0]}</p>
+        )}
       </div>
       {/* back image */}
       <div className="grid gap-2">
         <Label htmlFor="back_image">{t("labels.back_image")}</Label>
         <Input type="file" accept="image/*" id="back_image" name="back_image" />
+        {state.error?.back_image && (
+          <p className="inputErrors">{state.error.back_image[0]}</p>
+        )}
       </div>
       {/* input type */}
       <div>
@@ -140,6 +161,9 @@ function InsertProductForm() {
             </SelectItem>
           </SelectContent>
         </Select>
+        {state.error?.product_type && (
+          <p className="inputErrors">state.error.product_type[0]</p>
+        )}
       </div>
       {/* man_date */}
       <div
@@ -268,9 +292,13 @@ function InsertProductForm() {
           </div>
           <Checkbox name="color" value="orange" />
         </div>
+
         <Button onClick={() => setMoreColor(!moreColor)}>
           {moreColor ? "نمایش کمتر" : "نمایش بیشتر"}
         </Button>
+        {state.error?.color && (
+          <p className="inputErrors">{state.error.color[0]}</p>
+        )}
       </div>
       <div className="grid gap-2">
         <Label htmlFor="description">{t("labels.description")}</Label>
@@ -278,7 +306,12 @@ function InsertProductForm() {
           className="w-full h-28 resize-none"
           placeholder={t("placeholder.description")}
         />
+        <Input className="hidden" name="description" />
+        {state.error?.description && (
+          <p className="inputErrors">{state.error.description[0]}</p>
+        )}
       </div>
+
       <Button type="submit">{t("labels.save_btn")}</Button>
     </form>
   );

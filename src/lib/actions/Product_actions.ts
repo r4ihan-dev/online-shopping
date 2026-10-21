@@ -7,18 +7,19 @@ export async function addProduct(_prevState:any,formData:FormData){
     const t =await getTranslations("dashbord.insertProduct.errors")
     const formValidateSchema=z.object({
     name:z.string().min(3,t("name_min")),
-    price:z.coerce.number().positive(t("price_posative")),
-    size:z.string(),
+    price:z.coerce.number().positive(t("price_positive")),
+    size:z.string(t("size")),
     color:z.array(z.string()).min(1,t("color_min")),
     brand:z.string().min(3,t("brand_min")),
     qty:z.number().positive(t("qty")), 
     alert_qty:z.number().positive(t("alert_qty")),
     font_image:z.instanceof(File,{message:t("front_image")}).refine((file)=>imageFormat.includes(file.type),t("image_type")),
     back_image:z.instanceof(File,{message:t("back_image")}).refine((file)=>imageFormat.includes(file.type),t("image_type")),
-    description:z.string().min(10,t("description"))
+    description:z.string().min(10,t("description")),
+    product_type:z.string()
 })
 const dateValidate=z.object({
-    man_Date:z.string(),
+    man_Date:z.string(), 
     exp_date:z.string()
 }).refine((value)=>value.man_Date<value.exp_date,t("manDate_error"))
 const validationChecker=formValidateSchema.safeParse({
