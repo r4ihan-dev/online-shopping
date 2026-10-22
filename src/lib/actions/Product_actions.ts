@@ -16,12 +16,15 @@ export async function addProduct(_prevState:any,formData:FormData){
     font_image:z.instanceof(File,{message:t("front_image")}).refine((file)=>imageFormat.includes(file.type),t("image_type")),
     back_image:z.instanceof(File,{message:t("back_image")}).refine((file)=>imageFormat.includes(file.type),t("image_type")),
     description:z.string().min(10,t("description")),
-    product_type:z.string()
-})
-const dateValidate=z.object({
-    man_Date:z.string(), 
+    product_type:z.string(),
+    man_date:z.string(),
     exp_date:z.string()
-}).refine((value)=>value.man_Date<value.exp_date,t("manDate_error"))
+}).refine((value)=>value.man_date<value.exp_date)
+// const dateValidate=z.object({
+//     man_Date:z.string(), 
+//     exp_date:z.string()
+// }).refine((value)=>value.man_Date<value.exp_date,t("manDate_error"))
+// const allValidationSchema=formValidateSchema.and(dateValidate)
 const validationChecker=formValidateSchema.safeParse({
    name:formData.get("name"),
    price:Number(formData.get("price")),

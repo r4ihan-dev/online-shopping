@@ -175,9 +175,13 @@ function InsertProductForm() {
         <Input
           type="text"
           name="man_date"
-          defaultValue={ManDate ? ManDate.format("YYYY/MM/DD") : ""}
+          value={ManDate ? ManDate.format("YYYY/MM/DD") : ""}
+          onChange={() => setManDate(ManDate)}
           className="hidden"
         />
+        {state.error?.man_date && (
+          <p className="inputErrors">{state.error.man_date[0]}</p>
+        )}
       </div>
       {/* exp_date */}
       <div
@@ -188,9 +192,13 @@ function InsertProductForm() {
         <Input
           name="exp_date"
           type="text"
-          defaultValue={expDate ? expDate.format("YYYY/MM/DD") : ""}
+          value={expDate ? expDate.format("YYYY/MM/DD") : ""}
+          onChange={() => setExpDate(expDate)}
           className="hidden"
         />
+        {state.error?.exp_date && (
+          <p className="inputErrors">{state.error.exp_date[0]}</p>
+        )}
       </div>
 
       {/* labels colors */}
