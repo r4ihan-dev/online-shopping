@@ -7,9 +7,9 @@ import React from "react";
 function DashbordHeader() {
   const t = useTranslations();
   return (
-    <>
-      <nav className="fixed w-full flex items-center justify-between">
-        <div className="w-full flex-1  gap-3 px-8 py-4 flex justify-between  items-center">
+    <div className="w-full flex items-center justify-between my-10">
+      <nav className="fixed top-1 h-14 bg-transparent backdrop-blur-sm border-b border-gray-300  flex items-center justify-between">
+        <div className="w-full  gap-3 px-8 py-4 flex justify-between  items-center">
           <div className="flex gap-3  items-center">
             <SidebarTrigger />
             <h1>{t("dashbord.header.title")}</h1>
@@ -25,7 +25,7 @@ function DashbordHeader() {
           </div>
         </div>
       </nav>
-    </>
+    </div>
   );
 }
 

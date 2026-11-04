@@ -3,7 +3,12 @@ import Image from "next/image";
 import React, { useState } from "react";
 
 function ImageCard() {
-  const listImage = ["images1.jpg", "images2.jpg", "images3.jpg"];
+  const listImage = [
+    "images1.jpg",
+    "images2.jpg",
+    "images3.jpg",
+    "images/raihan.png",
+  ];
   const [index, setIndex] = useState(0);
   return (
     <div className="w-full flex gap-3 flex-col col-span-2">
