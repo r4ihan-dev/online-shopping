@@ -93,6 +93,26 @@
 }
      } 
     },
+    "signup":{
+        "title":"Sign Up User",
+        "descriotion":"Signup new user with email and password",
+        "labels":{
+            "name":"name",
+            "email":"Email",
+            "password":"Password"
+        },
+        "placeholder":{
+            "name":"name",
+            "email":"email",
+            "password":"password"
+        },
+        "btn_signup":"Sign Up",
+        "btn_disabled":"Please Wait...",
+         "google":"Sign in with Google",
+         "instagram":"Sign in with Instagram",
+         "facebook":"Sign in with FaceBook",
+         "github":"Sign in with Github"
+    },
     "dashbord":{
         "header":{
             "title":"Online Shopping"

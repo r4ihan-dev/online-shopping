@@ -1,3 +1,4 @@
+import SignupForm from "@/componints/signup-form";
 import {
   Card,
   CardContent,
@@ -5,21 +6,33 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+
 import React from "react";
+import { useTranslations } from "next-intl";
 
 function signUP() {
+  const t = useTranslations("signup");
   return (
-    <div>
-      <Card>
+    <div className="w-full h-screen flex items-center justify-center">
+      <Card className="w-1/3">
         <CardHeader>
-          <CardTitle></CardTitle>
-          <CardDescription></CardDescription>
+          <CardTitle>{t("title")}</CardTitle>
+          <CardDescription>{t("descriotion")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Input type="username" />
-          <Input type="email" />
-          <Input type="password" />
+          <SignupForm />
+          <div className="rounded-full py-1.5 px-2.5 w-full border">
+            <span className="text-[12px] font-medium">{t("google")}</span>
+          </div>
+          <div className="rounded-full py-1.5 px-2.5 w-full border">
+            <span className="text-[12px] font-medium">{t("instagram")}</span>
+          </div>
+          <div className="rounded-full py-1.5 px-2.5 w-full border">
+            <span className="text-[10px] ">{t("facebook")}</span>
+          </div>
+          <div className="rounded-full py-1.5 px-2.5 w-full border">
+            <span className="text-[12px] font-medium">{t("github")}</span>
+          </div>
         </CardContent>
       </Card>
     </div>

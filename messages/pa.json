@@ -62,6 +62,26 @@
     }
 }
     },
+         "signup":{
+        "title":"ثبت نام کاربر جدید",
+        "descriotion":"عضویت توسط ایمیل و رمز عبور",
+        "labels":{
+            "name":"نام کاربر",
+            "email":"ایمیل",
+            "password":"رمز عبور"
+        },
+        "placeholder":{
+            "name":"نام خود را وارد کنید",
+            "email":"ایمیل",
+            "password":"رمز عبور"
+        },
+        "btn_signup":"ثبت نام",
+        "btn_disabled":"لطفا منتظر باشید",
+        "google":"ثبت نام توسط گوگل",
+        "facebook":"ثبت نام توسط  فیسبوک",
+        "github":"ثبت نام توسط گیت هاب",
+        "instagram":"ثبت نام توسط انستاگرام"
+    },
      "ddashbor":{
         "header":{
             "title":"Online Shopping"
