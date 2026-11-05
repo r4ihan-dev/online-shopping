@@ -68,12 +68,14 @@
         "labels":{
             "name":"نام کاربر",
             "email":"ایمیل",
-            "password":"رمز عبور"
+            "password":"رمز عبور",
+             "confirm_password":"تایید رمز عبور"
         },
         "placeholder":{
             "name":"نام خود را وارد کنید",
             "email":"ایمیل",
-            "password":"رمز عبور"
+            "password":"رمز عبور",
+            "confirm_password":"تایید رمز عبور"
         },
         "btn_signup":"ثبت نام",
         "btn_disabled":"لطفا منتظر باشید",
