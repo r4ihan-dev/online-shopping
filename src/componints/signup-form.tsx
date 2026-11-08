@@ -2,34 +2,64 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { userRegister } from "@/lib/actions/auth.action";
 
 import { Eye, EyeClosed } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import React, { useState } from "react";
+import React, { useActionState, useState } from "react";
 
 function SignupForm() {
+  const [data, action, ispending] = useActionState(userRegister, {
+    state: false,
+    message: "",
+  });
   const locale = useLocale();
   const [showPassword, setShowPassword] = useState(true);
   const t = useTranslations("signup");
   return (
-    <form action="" className="grid gap-4">
+    <form action={action} className="grid gap-4">
       {/* userName */}
       <div className="grid gap-2">
-        <Label>{t("labels.name")}</Label>
-        <Input type="text" placeholder={t("placeholder.name")} />
+        <Label htmlFor="userName" className="text-sm">
+          {t("labels.name")}
+        </Label>
+        <Input
+          id="userName"
+          type="text"
+          placeholder={t("placeholder.name")}
+          name="username"
+          className="py-0"
+        />
+        {data.errors?.username && (
+          <p className="inputErrors">{data.errors.username[0]}</p>
+        )}
       </div>
       {/* email */}
       <div className="grid gap-2">
-        <Label>{t("labels.email")}</Label>
-        <Input type="email" placeholder={t("placeholder.email")} />
+        <Label htmlFor="email" className="text-sm">
+          {t("labels.email")}
+        </Label>
+        <Input
+          type="email"
+          placeholder={t("placeholder.email")}
+          name="email"
+          id="email"
+        />
+        {data.errors?.email && (
+          <p className="inputErrors">{data.errors.email[0]}</p>
+        )}
       </div>
       {/* password */}
       <div className="grid gap-2">
-        <Label>{t("labels.password")}</Label>
+        <Label htmlFor="password" className="text-sm">
+          {t("labels.password")}
+        </Label>
         <div className="w-full relative">
           <Input
+            id="password"
             type={showPassword ? "text" : "password"}
             placeholder={t("placeholder.password")}
+            name="password"
           />
           {
             <div
@@ -46,14 +76,19 @@ function SignupForm() {
             </div>
           }
         </div>
+        {data.errors?.password && (
+          <p className="inputErrors">{data.errors.password[0]}</p>
+        )}
       </div>
       {/* confirm password */}
       <div className="grid gap-2">
-        <Label>{t("labels.confirm_password")}</Label>
+        <Label htmlFor="confirmPassword">{t("labels.confirm_password")}</Label>
         <div className="w-full relative">
           <Input
+            id="confirmPassword"
             type={showPassword ? "text" : "password"}
             placeholder={t("placeholder.confirm_password")}
+            name="confirm_password"
           />
           {
             <div
@@ -71,7 +106,7 @@ function SignupForm() {
           }
         </div>
       </div>
-      <Button>{t("btn_signup")}</Button>
+      <Button type="submit">{t("btn_signup")}</Button>
     </form>
   );
 }
