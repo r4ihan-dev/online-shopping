@@ -110,7 +110,7 @@ import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import Link from "next/link";
 
-async function DashboardSidebar() {
+async function DashboardSidebar({ userInfo }: { userInfo: any }) {
   const t = await getTranslations("dashbord.sidebar");
   const cookiesINF = await cookies();
   const locale = cookiesINF.get("locale")?.value || "fa";
@@ -187,8 +187,8 @@ async function DashboardSidebar() {
       <SidebarFooter>
         <div className="flex w-full justify-between">
           <div className="grid items-center gap-2 text-xs">
-            <span>raihan</span>
-            <span className="hover:underline">lady.raihan@gmail.com</span>
+            <span>{userInfo.data.user.user_metadata.userName}</span>
+            <span className="hover:underline">{userInfo.data.user.email}</span>
           </div>
           <LogOut />
         </div>

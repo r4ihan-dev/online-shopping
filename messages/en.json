@@ -94,8 +94,8 @@
      } 
     },
     "signup":{
-        "title":"Sign Up User",
-        "descriotion":"Signup new user with email and password",
+        "title":"Sign Up ",
+        "descriotion":"Fill the details below to creat your account",
         "labels":{
             "name":"name",
             "email":"Email",
@@ -103,10 +103,10 @@
             "confirm_password":"Confirm Password"
         },
         "placeholder":{
-            "name":"name",
-            "email":"email",
-            "password":"password",
-            "confirm_password":"confirm your password"
+            "name":"     name",
+            "email":"    email",
+            "password":"     password",
+            "confirm_password":"    confirm password"
         },
         "btn_signup":"Sign Up",
         "btn_disabled":"Please Wait...",

@@ -3,11 +3,16 @@ import ThemSwitcher from "./ThemSwitcher";
 import { Button } from "@/components/ui/button";
 import LunguageSwitcher from "./LunguageSwitcher";
 import { useTranslations } from "next-intl";
-import { LogIn } from "lucide-react";
+import { AwardIcon, LogIn } from "lucide-react";
 import Link from "next/link";
+import { createClient } from "@/lib/server";
+import { supabaseInfo } from "@/db/db.config";
+import { getTranslations } from "next-intl/server";
 
-function Navbar() {
-  const t = useTranslations("navbar");
+async function Navbar() {
+  const supabass = await createClient();
+  const getUser = await supabaseInfo.auth.getUser();
+  const t = getTranslations("navbar");
   return (
     <nav className="w-full py-3 border-b flex-wrap fixed shadow-sm top-0 bg-transparent backdrop-blur-sm left-0 px-8 flex  justify-between  z-50 items-center">
       <div>

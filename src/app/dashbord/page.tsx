@@ -1,13 +1,23 @@
 import React from "react";
 import DashbordSidebar from "./dashbord_sidebar";
 import DashbordHeader from "./dashbord_header";
-import { useLabel } from "@base-ui/react/internals/labelable-provider";
-import { useLocale } from "next-intl";
 
-function page() {
+import { supabaseInfo } from "@/db/db.config";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/server";
+
+async function page() {
+  const supabass = await createClient();
+  const { data, error } = await supabaseInfo.auth.getClaims();
+
+  if (error || !data?.claims.sub) {
+    redirect("/signup");
+  }
+  const user = await supabaseInfo.auth.getUser();
+  console.log(user);
   return (
     <div className="w-full flex">
-      <DashbordSidebar />
+      <DashbordSidebar userInfo={user} />
       <div className="flex-1">
         <DashbordHeader />
       </div>
