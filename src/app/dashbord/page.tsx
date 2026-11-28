@@ -8,6 +8,8 @@ import { createClient } from "@/lib/server";
 
 async function page() {
   const supabass = await createClient();
+
+  // this part i dont Know
   const { data, error } = await supabaseInfo.auth.getClaims();
 
   if (error || !data?.claims.sub) {
