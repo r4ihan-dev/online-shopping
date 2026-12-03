@@ -187,8 +187,10 @@ async function DashboardSidebar({ userInfo }: { userInfo: any }) {
       <SidebarFooter>
         <div className="flex w-full justify-between">
           <div className="grid items-center gap-2 text-xs">
-            <span>{userInfo.data.user.user_metadata.userName}</span>
-            <span className="hover:underline">{userInfo.data.user.email}</span>
+            <span>{userInfo?.data?.user?.user_metadata.userName}</span>
+            <span className="hover:underline">
+              {userInfo?.data?.user?.email}
+            </span>
           </div>
           <LogOut />
         </div>

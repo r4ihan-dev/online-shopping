@@ -3,9 +3,10 @@ import { supabaseInfo } from "@/db/db.config";
 import { redirect } from "next/navigation";
 
 import z, { email } from "zod"
-import { createClient } from "../client";
+
 
 import { error } from "console";
+import { createClient } from "./server";
 
 
 
